@@ -23,12 +23,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // Create a remove button
         const removeBtn = document.createElement('button');
         removeBtn.textContent = 'Remove';
-        removeBtn.className = 'remove-btn';
+        removeBtn.classList.add('remove-btn'); // Use classList.add instead of className
 
         // Add event listener to remove the task when clicked
-        removeBtn.onclick = () => {
+        removeBtn.addEventListener('click', () => {
             taskList.removeChild(li);
-        };
+        });
 
         // Append the button to the list item and add the item to the list
         li.appendChild(removeBtn);
