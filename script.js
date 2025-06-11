@@ -1,46 +1,47 @@
-// Wait for the DOM to fully load
+// Run the code after the DOM content is fully loaded
 document.addEventListener('DOMContentLoaded', () => {
-    // Select elements
+    // Select DOM elements
     const addButton = document.getElementById('add-task-btn');
     const taskInput = document.getElementById('task-input');
     const taskList = document.getElementById('task-list');
 
     // Function to add a new task
     function addTask() {
+        // Get and trim the input value
         const taskText = taskInput.value.trim();
 
-        // Validate input
+        // If input is empty, alert and exit
         if (taskText === '') {
             alert('Please enter a task.');
             return;
         }
 
-        // Create a new list item
-        const listItem = document.createElement('li');
-        listItem.textContent = taskText;
+        // Create a new list item (li)
+        const li = document.createElement('li');
+        li.textContent = taskText;
 
-        // Create remove button
-        const removeButton = document.createElement('button');
-        removeButton.textContent = 'Remove';
-        removeButton.className = 'remove-btn';
+        // Create a remove button
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = 'Remove';
+        removeBtn.className = 'remove-btn';
 
-        // Remove task on button click
-        removeButton.onclick = () => {
-            taskList.removeChild(listItem);
+        // Add event listener to remove the task when clicked
+        removeBtn.onclick = () => {
+            taskList.removeChild(li);
         };
 
-        // Append elements
-        listItem.appendChild(removeButton);
-        taskList.appendChild(listItem);
+        // Append the button to the list item and add the item to the list
+        li.appendChild(removeBtn);
+        taskList.appendChild(li);
 
-        // Clear input field
+        // Clear the input field
         taskInput.value = '';
     }
 
-    // Add task on button click
+    // Add event listener to button click
     addButton.addEventListener('click', addTask);
 
-    // Add task on pressing Enter
+    // Add task on Enter key press
     taskInput.addEventListener('keypress', (event) => {
         if (event.key === 'Enter') {
             addTask();
